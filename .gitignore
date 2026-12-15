@@ -1,0 +1,9 @@
+/bin/
+/dist/
+/diskatlas
+/diskatlas.exe
+*.test
+*.out
+coverage.*
+.DS_Store
+/testdata/demo-home/
