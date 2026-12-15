@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>diskatlas</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" class="sprite" aria-hidden="true">
+  <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 7h6V4h-6z"/></symbol>
+  <symbol id="i-sunburst" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 5a7 7 0 0 1 7 7M12 19a7 7 0 0 1-7-7M12 2a10 10 0 0 1 10 10M12 22A10 10 0 0 1 2 12"/></symbol>
+  <symbol id="i-largest" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></symbol>
+  <symbol id="i-dupes" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-types" viewBox="0 0 24 24"><path d="M12 3v9l7.8 4.5A9 9 0 1 1 12 3z"/><path d="M15 3.5a9 9 0 0 1 6 8.5h-6z"/></symbol>
+  <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#/overview" aria-label="diskatlas overview">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="bm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8577e"/><stop offset=".55" stop-color="#ff9248"/><stop offset="1" stop-color="#f5c04a"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="5.5" fill="url(#bm)"/>
+        <path d="M20 9.5A10.5 10.5 0 0 1 30.5 20" stroke="url(#bm)" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M20 30.5A10.5 10.5 0 0 1 9.5 20" stroke="url(#bm)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+        <path d="M20 3A17 17 0 0 1 37 20" stroke="url(#bm)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+      </svg>
+      <span class="brand-word">disk<b>atlas</b></span>
+    </a>
+    <nav class="nav" aria-label="Pages">
+      <a href="#/overview" data-page="overview"><svg><use href="#i-overview"/></svg><span>Overview</span></a>
+      <a href="#/sunburst" data-page="sunburst"><svg><use href="#i-sunburst"/></svg><span>Sunburst</span></a>
+      <a href="#/largest" data-page="largest"><svg><use href="#i-largest"/></svg><span>Largest</span></a>
+      <a href="#/duplicates" data-page="duplicates"><svg><use href="#i-dupes"/></svg><span>Duplicates</span><em class="badge" id="nav-dupes"></em></a>
+      <a href="#/types" data-page="types"><svg><use href="#i-types"/></svg><span>Types</span></a>
+      <a href="#/about" data-page="about"><svg><use href="#i-about"/></svg><span>About</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="ro"><svg><use href="#i-lock"/></svg><span>Read-only. diskatlas never deletes or changes a file.</span></div>
+      <div class="side-ring" id="side-ring" aria-hidden="true"></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="crumb">
+        <svg><use href="#i-folder"/></svg>
+        <span id="root-label">…</span>
+        <span class="tag" id="demo-tag" hidden>synthetic demo</span>
+      </div>
+      <div class="top-actions">
+        <div class="status" id="status"><i></i><span id="status-text">connecting</span></div>
+        <button class="btn" id="rescan" type="button" title="Scan again (R)"><svg><use href="#i-refresh"/></svg><span>Rescan</span></button>
+        <button class="btn icon" id="theme" type="button" title="Switch theme (T)" aria-label="Switch theme"><svg><use href="#i-theme"/></svg></button>
+      </div>
+    </header>
+
+    <div class="scanning" id="scanning" hidden>
+      <div class="dawn" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h2>Mapping your folders</h2>
+      <p id="scan-progress">Reading the tree…</p>
+    </div>
+
+    <main class="pages">
+      <section class="page" id="page-overview" data-title="Overview">
+        <div class="hero glass">
+          <div class="hero-text">
+            <p class="eyebrow">Total on disk</p>
+            <h1 class="big" id="ov-total">–</h1>
+            <p class="sub" id="ov-sub"></p>
+            <div class="stack" id="ov-stack"></div>
+            <ul class="legend" id="ov-legend"></ul>
+          </div>
+          <a class="hero-sun" href="#/sunburst" aria-label="Open the sunburst"><svg id="ov-sun" viewBox="-110 -110 220 220"></svg><span>Open the map</span></a>
+        </div>
+        <div class="kpis">
+          <article class="kpi glass">
+            <header><span>Reclaimable</span><svg class="mini" id="kpi-dupe-donut" viewBox="0 0 36 36"></svg></header>
+            <strong id="kpi-reclaim">–</strong>
+            <p id="kpi-reclaim-sub"></p>
+          </article>
+          <article class="kpi glass">
+            <header><span>Untouched</span><svg class="mini wide" id="kpi-age-bars" viewBox="0 0 72 28" preserveAspectRatio="none"></svg></header>
+            <strong id="kpi-stale">–</strong>
+            <p id="kpi-stale-sub"></p>
+          </article>
+          <article class="kpi glass">
+            <header><span>Largest folder</span><svg class="mini wide" id="kpi-folder-spark" viewBox="0 0 72 28" preserveAspectRatio="none"></svg></header>
+            <strong id="kpi-folder">–</strong>
+            <p id="kpi-folder-sub"></p>
+          </article>
+          <article class="kpi glass">
+            <header><span>Files</span><svg class="mini wide" id="kpi-size-hist" viewBox="0 0 72 28" preserveAspectRatio="none"></svg></header>
+            <strong id="kpi-files">–</strong>
+            <p id="kpi-files-sub"></p>
+          </article>
+        </div>
+        <div class="grid2">
+          <article class="card glass">
+            <h3>Age of your bytes</h3>
+            <p class="hint">Space by time since each file was last modified.</p>
+            <div class="cols" id="ov-ages"></div>
+          </article>
+          <article class="card glass">
+            <h3>Biggest single files</h3>
+            <p class="hint">The five files that take the most room.</p>
+            <ol class="toplist" id="ov-top"></ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-sunburst" data-title="Sunburst">
+        <div class="sb-wrap">
+          <div class="sb-chart glass">
+            <nav class="breadcrumbs" id="sb-crumbs" aria-label="Folder path"></nav>
+            <svg id="sunburst" viewBox="-300 -300 600 600" role="img" aria-label="Sunburst of folder sizes"></svg>
+            <div class="tip" id="sb-tip" hidden></div>
+            <p class="sb-hint">Click a ring to zoom in, the centre to step out. Esc steps out too.</p>
+          </div>
+          <aside class="sb-side glass">
+            <p class="eyebrow">Focused folder</p>
+            <h2 id="sb-name">–</h2>
+            <div class="sb-meta" id="sb-meta"></div>
+            <h4>Inside</h4>
+            <ul class="kids" id="sb-kids"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-largest" data-title="Largest">
+        <div class="page-head">
+          <div><h2>Largest</h2><p class="hint" id="lg-hint"></p></div>
+          <div class="tabs" role="tablist" id="lg-tabs">
+            <button role="tab" data-tab="files" aria-selected="true">Files</button>
+            <button role="tab" data-tab="dirs">Folders</button>
+            <button role="tab" data-tab="stale">Untouched</button>
+          </div>
+        </div>
+        <div class="table glass" id="lg-table"></div>
+      </section>
+
+      <section class="page" id="page-duplicates" data-title="Duplicates">
+        <div class="page-head"><div><h2>Duplicates</h2><p class="hint">Files with byte-for-byte identical content. Keep one of each group; nothing is removed for you.</p></div></div>
+        <div class="dup-top">
+          <article class="card glass funnel-card">
+            <h3>How copies were confirmed</h3>
+            <div class="funnel" id="dup-funnel"></div>
+          </article>
+          <article class="card glass reclaim-card">
+            <p class="eyebrow">Space you could free</p>
+            <div class="reclaim-ring" id="dup-ring"></div>
+            <p class="hint" id="dup-reclaim-sub"></p>
+          </article>
+        </div>
+        <div class="groups" id="dup-groups"></div>
+      </section>
+
+      <section class="page" id="page-types" data-title="Types">
+        <div class="page-head"><div><h2>File types</h2><p class="hint">Space by kind of file, grouped from extensions.</p></div></div>
+        <div class="types-top">
+          <article class="card glass donut-card">
+            <svg id="ty-donut" viewBox="-120 -120 240 240"></svg>
+            <ul class="legend col" id="ty-legend"></ul>
+          </article>
+          <article class="card glass">
+            <h3>File sizes</h3>
+            <p class="hint">How many files fall in each size band, and the space they hold.</p>
+            <div class="bands" id="ty-bands"></div>
+          </article>
+        </div>
+        <div class="kinds" id="ty-kinds"></div>
+      </section>
+
+      <section class="page" id="page-about" data-title="About">
+        <div class="page-head"><div><h2>About diskatlas</h2><p class="hint">What it looks at, and what it never does.</p></div></div>
+        <div class="about-grid">
+          <article class="card glass prose">
+            <h3>Read-only by design</h3>
+            <p>diskatlas only lists folders and reads files. It never opens a file for writing, never renames, moves or deletes anything, and the dashboard has no button that could. Duplicate groups and stale files are suggestions for you to review.</p>
+            <h3>How duplicates are found</h3>
+            <ol>
+              <li><b>Size.</b> Files with a size no other file has cannot be copies. This costs nothing.</li>
+              <li><b>Quick hash.</b> For files sharing a size, the first and last 16 KB are hashed. Most look-alikes split here.</li>
+              <li><b>SHA-256.</b> Only the survivors are read in full. Two names for the same file (hard links) are not counted as copies.</li>
+            </ol>
+            <h3>Scanning</h3>
+            <p>Folders are read by a bounded pool of workers. Symbolic links are skipped unless following is turned on, and even then every real folder is visited once, so link cycles cannot loop. "Untouched" uses modification time, the one timestamp every system keeps reliably.</p>
+          </article>
+          <article class="card glass">
+            <h3>Last scan</h3>
+            <dl class="facts" id="ab-facts"></dl>
+            <h3 class="mt">Keys</h3>
+            <dl class="facts keys">
+              <dt><kbd>1</kbd>–<kbd>6</kbd></dt><dd>switch page</dd>
+              <dt><kbd>R</kbd></dt><dd>rescan</dd>
+              <dt><kbd>T</kbd></dt><dd>light or dark theme</dd>
+              <dt><kbd>Esc</kbd></dt><dd>step out of a sunburst folder</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="sunburst.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
